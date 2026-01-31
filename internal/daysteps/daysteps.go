@@ -22,7 +22,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 		return 0, 0, fmt.Errorf("неверный формат данных: %d", len(stepDur))
 	}
 
-	stepsStr := strings.TrimSpace(stepDur[0])
+	stepsStr := stepDur[0]
 	steps, err := strconv.Atoi(stepsStr)
 	if err != nil {
 		return 0, 0, fmt.Errorf("ошибка количества шагов: %v", err)
@@ -32,7 +32,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 		return 0, 0, fmt.Errorf("количество шагов должно быть больше 0")
 	}
 
-	durationStr := strings.TrimSpace(stepDur[1])
+	durationStr := stepDur[1]
 	duration, err := time.ParseDuration(durationStr)
 	if err != nil {
 		return 0, 0, fmt.Errorf("ошибка длительности: %v", err)
@@ -49,7 +49,6 @@ func DayActionInfo(data string, weight, height float64) string {
 	steps, duration, err := parsePackage(data)
 	if err != nil {
 		log.Println(err)
-
 		return ""
 	}
 
@@ -62,7 +61,7 @@ func DayActionInfo(data string, weight, height float64) string {
 
 	calories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
 	if err != nil {
-		log.Println(err) // Меняем fmt.Printf на log.Println
+		log.Println(err)
 		return ""
 	}
 
